@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語音読トレーニング｜Our Survey About Sports</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .header-title p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .mic-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mic-badge.connected {
+      background: #15803d;
+      border-color: #86efac;
+      color: #fff;
+    }
+
+    .mic-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fbbf24;
+    }
+
+    .mic-badge.connected .mic-dot {
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    .browser-alert {
+      display: none;
+      background: var(--danger-light);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill.current {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .pill.cleared {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .sentence-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-para {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-clear {
+      background: var(--success-light);
+      color: var(--success);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .badge-clear.show {
+      display: inline-block;
+    }
+
+    .sentence-box {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 20px;
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+
+    .word-token {
+      display: inline-block;
+      padding: 2px 5px;
+      margin: 1px 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      border-bottom: 2px dashed #cbd5e1;
+    }
+
+    .word-token:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .word-token.ok {
+      background: var(--success-light);
+      color: #15803d;
+      border-bottom-color: #16a34a;
+    }
+
+    .word-token.ng {
+      background: var(--danger-light);
+      color: #b91c1c;
+      border-bottom-color: #dc2626;
+    }
+
+    .hint-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-record {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    .btn-record:hover:not(:disabled) {
+      background: #dc2626;
+    }
+
+    .btn-record.recording {
+      background: #991b1b;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .speed-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .result-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .score-big {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .recognized-text {
+      font-size: 0.92rem;
+      color: #334155;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      min-height: 42px;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Word Practice Panel */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .word-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .word-card.mastered {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .word-card.weak {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .word-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .word-card-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .word-card-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      flex: 1;
+    }
+
+    /* Full Passage Challenge */
+    .passage-container {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 1.12rem;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .passage-para {
+      margin-bottom: 14px;
+      text-indent: 1.2em;
+    }
+
+    .passage-para:last-child {
+      margin-bottom: 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* Modal for quick single-word check */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      text-align: center;
+    }
+
+    .modal-word {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .modal-feedback {
+      font-size: 0.95rem;
+      font-weight: 700;
+      min-height: 28px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>英語音読トレーニング</h1>
+        <p>Our Survey About Sports（1文練習 → 単語チェック → 通し読み）</p>
+      </div>
+      <button id="micStatusBtn" class="mic-badge" type="button" title="クリックしてマイクを事前接続">
+        <span class="mic-dot"></span>
+        <span id="micStatusText">マイク未接続（初回のみ許可が必要）</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="browserAlert" class="browser-alert">
+      お使いのブラウザは音声認識（発音チェック機能）に対応していません。Google Chrome または Microsoft Edge の最新版をご利用ください。
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="step1">Step 1: 1文ずつ音読</button>
+      <button class="tab-btn" data-tab="step2">Step 2: 単語チェック</button>
+      <button class="tab-btn" data-tab="step3">Step 3: 通し読み計測</button>
+    </div>
+
+    <!-- STEP 1 -->
+    <section id="step1" class="panel active">
+      <div class="card">
+        <div class="progress-bar-wrap">
+          <div style="font-size:0.88rem; font-weight:700; color:var(--muted);">
+            文を選択（クリア済み: <span id="clearedCount">0</span> / 11）
+          </div>
+          <div id="sentencePills" class="progress-pills"></div>
+        </div>
+
+        <div class="sentence-meta">
+          <span id="paraLabel" class="badge-para">第1段落・文 1 / 11</span>
+          <span id="clearBadge" class="badge-clear">合格クリア！（80%以上）</span>
+        </div>
+
+        <div id="sentenceDisplay" class="sentence-box"></div>
+        <p class="hint-text">※ 読み方が分からない単語は、上の英文の単語を直接タップすると単体で発音練習できます。</p>
+
+        <div class="controls-row">
+          <button id="listenSentenceBtn" class="btn btn-primary" type="button">
+            🔊 お手本を聞く
+          </button>
+          <div class="speed-group" aria-label="再生速度">
+            <button class="speed-btn" data-rate="0.75" type="button">0.75x</button>
+            <button class="speed-btn active" data-rate="1.0" type="button">1.0x</button>
+            <button class="speed-btn" data-rate="1.2" type="button">1.2x</button>
+          </div>
+          <button id="recordSentenceBtn" class="btn btn-record" type="button">
+            🎙️ 音読チェック開始
+          </button>
+        </div>
+
+        <div class="result-box">
+          <div class="result-header">
+            <span style="font-size:0.86rem; font-weight:700; color:var(--muted);">発音判定結果</span>
+            <span id="sentenceScore" class="score-big">-- %</span>
+          </div>
+          <div id="sentenceRecognized" class="recognized-text">
+            「音読チェック開始」を押して、英文を声に出して読んでください。
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button id="prevSentenceBtn" class="btn btn-outline" type="button">← 前の文</button>
+          <button id="nextSentenceBtn" class="btn btn-outline" type="button">次の文 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section id="step2" class="panel">
+      <div class="card">
+        <div class="filter-row">
+          <button class="btn btn-primary" id="filterAllBtn" type="button">すべての単語</button>
+          <button class="btn btn-outline" id="filterWeakBtn" type="button">苦手な単語のみ</button>
+        </div>
+        <p class="hint-text">各単語の「標準」「ゆっくり」で発音を確認し、「発音」ボタンで1語ずつチェックできます。</p>
+        <div id="wordGrid" class="word-grid"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section id="step3" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="font-size:1.1rem;">全文通し読みチャレンジ</h2>
+          <span id="bestRecordBadge" style="font-size:0.84rem; font-weight:700; color:var(--primary);">自己ベスト: 未計測</span>
+        </div>
+
+        <div id="fullPassageBox" class="passage-container"></div>
+
+        <div class="controls-row">
+          <button id="listenFullBtn" class="btn btn-outline" type="button">🔊 全文のお手本を聞く</button>
+          <button id="recordFullBtn" class="btn btn-record" type="button">🎙️ 通し読みスタート</button>
+        </div>
+
+        <div class="result-box">
+          <div class="result-header">
+            <span style="font-size:0.86rem; font-weight:700; color:var(--muted);">計測結果（読み終わったら停止ボタンを押してください）</span>
+            <span id="fullRankBadge" class="score-big">判定: --</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">発音の正確さ</div>
+              <div id="fullAccuracy" class="stat-val">-- %</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">タイム</div>
+              <div id="fullTime" class="stat-val">-- 秒</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">スピード (WPM)</div>
+              <div id="fullWpm" class="stat-val">-- 語/分</div>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="font-size:0.8rem; font-weight:700; color:var(--muted); margin-bottom:4px;">認識された英文:</div>
+            <div id="fullRecognized" class="recognized-text">ここに読み上げた内容が表示されます。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Single Word Quick Modal -->
+  <div id="wordModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="font-size:0.82rem; font-weight:700; color:var(--muted);">単語単体の発音チェック</div>
+      <div id="modalWordTitle" class="modal-word">sports</div>
+      <div class="modal-actions">
+        <button id="modalSpeakNormal" class="btn btn-primary" type="button">🔊 標準 (1.0x)</button>
+        <button id="modalSpeakSlow" class="btn btn-outline" type="button">🐢 ゆっくり (0.65x)</button>
+        <button id="modalRecordBtn" class="btn btn-record" type="button">🎙️ 発音チェック</button>
+      </div>
+      <div id="modalFeedback" class="modal-feedback"></div>
+      <button id="modalCloseBtn" class="btn btn-outline" style="width:100%;" type="button">閉じる</button>
+    </div>
+  </div>
+
+  <script>
+    const SENTENCES = [
+      { para: 1, text: "Our survey was about sports." },
+      { para: 1, text: "“Do you like sports?”" },
+      { para: 1, text: "We asked our classmate this question first." },
+      { para: 1, text: "Then we asked the “yes” group, “What is your favorite sport?”" },
+      { para: 2, text: "Please look at these graphs." },
+      { para: 2, text: "According to our results, 80 percent of our classmates like sports." },
+      { para: 2, text: "As for favorite sports, 12 of our classmates like basketball the best." },
+      { para: 2, text: "Seven of them like tennis the best, and soccer got the same number." },
+      { para: 2, text: "Six like other sports, such as baseball, volleyball, or curling." },
+      { para: 3, text: "In conclusion, we found that basketball is the most popular sport in our class." },
+      { para: 3, text: "However, more than half of our classmates like other sports better than basketball. We were surprised that soccer is not the most popular sport in our class." }
+    ];
+
+    // State
+    let currentIdx = 0;
+    let speechRate = 1.0;
+    let clearedSentences = JSON.parse(localStorage.getItem("erp_cleared") || "[]");
+    let weakWords = new Set(JSON.parse(localStorage.getItem("erp_weak_words") || "[]"));
+    let masteredWords = new Set(JSON.parse(localStorage.getItem("erp_mastered_words") || "[]"));
+    let wordFilter = "all";
+
+    // Persistent Audio Stream & SpeechRecognition instance (prevents repeated mic permission prompts)
+    let persistentMicStream = null;
+    let recognition = null;
+    let activeMode = null; // 'sentence' | 'word' | 'full'
+    let activeTargetWord = "";
+    let fullStartTime = 0;
+    let fullTimerInterval = null;
+    let fullFinalTranscript = "";
+    let fullInterimTranscript = "";
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function normalizeWord(w) {
+      const mapNum = {
+        "80": "eighty",
+        "12": "twelve"
+      };
+      const cleaned = w.toLowerCase().replace(/[^a-z0-9']/g, "");
+      return mapNum[cleaned] || cleaned;
+    }
+
+    function tokenizeSentence(text) {
+      return text.split(/\s+/).filter(Boolean);
+    }
+
+    async function ensureMicPermission() {
+      const badge = document.getElementById("micStatusBtn");
+      const statusText = document.getElementById("micStatusText");
+      try {
+        if (!persistentMicStream || !persistentMicStream.active) {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            persistentMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          }
+        }
+        badge.classList.add("connected");
+        statusText.textContent = "マイク接続中（再許可不要）";
+        return true;
+      } catch (err) {
+        statusText.textContent = "マイク許可がブロックされています";
+        alert("マイクの使用が許可されませんでした。ブラウザのアドレスバー左側の鍵（または設定）アイコンからマイクを「許可」にしてください。");
+        return false;
+      }
+    }
+
+    function initRecognition() {
+      if (!SpeechRecognition) {
+        document.getElementById("browserAlert").style.display = "block";
+        return null;
+      }
+      if (!recognition) {
+        recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 3;
+
+        recognition.onresult = (event) => {
+          let interim = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              if (activeMode === "full") {
+                fullFinalTranscript += " " + transcript;
+              } else {
+                handleShortResult(transcript, event.results[i]);
+              }
+            } else {
+              interim += transcript;
+            }
+          }
+          if (activeMode === "full") {
+            fullInterimTranscript = interim;
+            document.getElementById("fullRecognized").textContent = (fullFinalTranscript + " " + interim).trim();
+          } else if (activeMode === "sentence" && interim) {
+            document.getElementById("sentenceRecognized").textContent = "認識中: " + interim;
+          }
+        };
+
+        recognition.onerror = (event) => {
+          if (event.error === "no-speech") {
+            if (activeMode === "sentence") {
+              document.getElementById("sentenceRecognized").textContent = "音声が聞き取れませんでした。もう一度お試しください。";
+            } else if (activeMode === "word") {
+              document.getElementById("modalFeedback").textContent = "音声が聞き取れませんでした。";
+              document.getElementById("modalFeedback").style.color = "var(--danger)";
+            }
+          }
+          if (activeMode !== "full") {
+            stopAllRecordingUI();
+          }
+        };
+
+        recognition.onend = () => {
+          if (activeMode === "full") {
+            // Keep listening in continuous full mode until user clicks Stop
+            try {
+              recognition.start();
+            } catch (e) {}
+          } else {
+            stopAllRecordingUI();
+          }
+        };
+      }
+      return recognition;
+    }
+
+    function stopAllRecordingUI() {
+      activeMode = null;
+      const sBtn = document.getElementById("recordSentenceBtn");
+      sBtn.classList.remove("recording");
+      sBtn.textContent = "🎙️ 音読チェック開始";
+
+      const mBtn = document.getElementById("modalRecordBtn");
+      mBtn.classList.remove("recording");
+      mBtn.textContent = "🎙️ 発音チェック";
+    }
+
+    function speakText(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "step2") renderWordGrid();
+      });
+    });
+
+    document.getElementById("micStatusBtn").addEventListener("click", ensureMicPermission);
+
+    // Step 1 Rendering
+    function renderSentence() {
+      const item = SENTENCES[currentIdx];
+      document.getElementById("paraLabel").textContent = `第${item.para}段落・文 ${currentIdx + 1} / ${SENTENCES.length}`;
+      document.getElementById("clearedCount").textContent = clearedSentences.length;
+
+      const clearBadge = document.getElementById("clearBadge");
+      if (clearedSentences.includes(currentIdx)) {
+        clearBadge.classList.add("show");
+      } else {
+        clearBadge.classList.remove("show");
+      }
+
+      const display = document.getElementById("sentenceDisplay");
+      display.innerHTML = "";
+      tokenizeSentence(item.text).forEach((rawToken) => {
+        const span = document.createElement("span");
+        span.className = "word-token";
+        span.textContent = rawToken;
+        span.dataset.norm = normalizeWord(rawToken);
+        span.addEventListener("click", () => openWordModal(rawToken.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "")));
+        display.appendChild(span);
+        display.appendChild(document.createTextNode(" "));
+      });
+
+      // Pills
+      const pillsWrap = document.getElementById("sentencePills");
+      pillsWrap.innerHTML = "";
+      SENTENCES.forEach((_, idx) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "pill";
+        if (idx === currentIdx) pill.classList.add("current");
+        if (clearedSentences.includes(idx)) pill.classList.add("cleared");
+        pill.textContent = idx + 1;
+        pill.addEventListener("click", () => {
+          currentIdx = idx;
+          resetSentenceResult();
+          renderSentence();
+        });
+        pillsWrap.appendChild(pill);
+      });
+
+      document.getElementById("prevSentenceBtn").disabled = currentIdx === 0;
+      document.getElementById("nextSentenceBtn").disabled = currentIdx === SENTENCES.length - 1;
+    }
+
+    function resetSentenceResult() {
+      document.getElementById("sentenceScore").textContent = "-- %";
+      document.getElementById("sentenceRecognized").textContent = "「音読チェック開始」を押して、英文を声に出して読んでください。";
+    }
+
+    document.querySelectorAll(".speed-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        speechRate = parseFloat(btn.dataset.rate);
+      });
+    });
+
+    document.getElementById("listenSentenceBtn").addEventListener("click", () => {
+      speakText(SENTENCES[currentIdx].text, speechRate);
+    });
+
+    document.getElementById("prevSentenceBtn").addEventListener("click", () => {
+      if (currentIdx > 0) {
+        currentIdx--;
+        resetSentenceResult();
+        renderSentence();
+      }
+    });
+
+    document.getElementById("nextSentenceBtn").addEventListener("click", () => {
+      if (currentIdx < SENTENCES.length - 1) {
+        currentIdx++;
+        resetSentenceResult();
+        renderSentence();
+      }
+    });
+
+    document.getElementById("recordSentenceBtn").addEventListener("click", async () => {
+      const rec = initRecognition();
+      if (!rec) return;
+
+      if (activeMode === "sentence") {
+        rec.stop();
+        stopAllRecordingUI();
+        return;
+      }
+
+      const ok = await ensureMicPermission();
+      if (!ok) return;
+
+      activeMode = "sentence";
+      rec.continuous = false;
+      const btn = document.getElementById("recordSentenceBtn");
+      btn.classList.add("recording");
+      btn.textContent = "⏹️ 聞き取り中...（話し終わると自動判定）";
+      document.getElementById("sentenceRecognized").textContent = "どうぞ発音してください...";
+
+      try {
+        rec.start();
+      } catch (e) {
+        rec.stop();
+        setTimeout(() => rec.start(), 200);
+      }
+    });
+
+    function handleShortResult(transcript, resultObj) {
+      // Collect all alternative transcripts for fairer recognition
+      let allAltWords = new Set();
+      for (let i = 0; i < resultObj.length; i++) {
+        resultObj[i].transcript.split(/\s+/).forEach((w) => {
+          const nw = normalizeWord(w);
+          if (nw) allAltWords.add(nw);
+        });
+      }
+
+      if (activeMode === "sentence") {
+        const tokens = document.querySelectorAll("#sentenceDisplay .word-token");
+        let matched = 0;
+        tokens.forEach((span) => {
+          const norm = span.dataset.norm;
+          if (!norm) {
+            matched++;
+            return;
+          }
+          if (allAltWords.has(norm)) {
+            span.classList.remove("ng");
+            span.classList.add("ok");
+            matched++;
+            masteredWords.add(norm);
+            weakWords.delete(norm);
+          } else {
+            span.classList.remove("ok");
+            span.classList.add("ng");
+            weakWords.add(norm);
+          }
+        });
+
+        saveWordLists();
+        const accuracy = Math.round((matched / tokens.length) * 100);
+        document.getElementById("sentenceScore").textContent = `${accuracy} %`;
+        document.getElementById("sentenceRecognized").textContent = `認識された英語: "${transcript}"`;
+
+        if (accuracy >= 80 && !clearedSentences.includes(currentIdx)) {
+          clearedSentences.push(currentIdx);
+          localStorage.setItem("erp_cleared", JSON.stringify(clearedSentences));
+          document.getElementById("clearBadge").classList.add("show");
+          renderSentence();
+          // Re-apply token highlights after re-render
+          const updatedTokens = document.querySelectorAll("#sentenceDisplay .word-token");
+          updatedTokens.forEach((span) => {
+            const norm = span.dataset.norm;
+            if (allAltWords.has(norm)) span.classList.add("ok");
+            else span.classList.add("ng");
+          });
+        }
+      } else if (activeMode === "word") {
+        const targetNorm = normalizeWord(activeTargetWord);
+        const feedback = document.getElementById("modalFeedback");
+        if (allAltWords.has(targetNorm)) {
+          feedback.textContent = `素晴らしい！ "${activeTargetWord}" と正しく認識されました！`;
+          feedback.style.color = "var(--success)";
+          masteredWords.add(targetNorm);
+          weakWords.delete(targetNorm);
+        } else {
+          feedback.textContent = `認識結果: "${transcript}" — もう一度お手本を聞いて挑戦しよう！`;
+          feedback.style.color = "var(--danger)";
+          weakWords.add(targetNorm);
+        }
+        saveWordLists();
+        renderWordGrid();
+      }
+    }
+
+    function saveWordLists() {
+      localStorage.setItem("erp_weak_words", JSON.stringify([...weakWords]));
+      localStorage.setItem("erp_mastered_words", JSON.stringify([...masteredWords]));
+    }
+
+    // Modal for single word
+    function openWordModal(word) {
+      if (!word) return;
+      activeTargetWord = word;
+      document.getElementById("modalWordTitle").textContent = word;
+      document.getElementById("modalFeedback").textContent = "";
+      document.getElementById("wordModal").classList.add("open");
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", () => {
+      document.getElementById("wordModal").classList.remove("open");
+    });
+
+    document.getElementById("modalSpeakNormal").addEventListener("click", () => {
+      speakText(activeTargetWord, 1.0);
+    });
+
+    document.getElementById("modalSpeakSlow").addEventListener("click", () => {
+      speakText(activeTargetWord, 0.65);
+    });
+
+    document.getElementById("modalRecordBtn").addEventListener("click", async () => {
+      const rec = initRecognition();
+      if (!rec) return;
+      const ok = await ensureMicPermission();
+      if (!ok) return;
+
+      activeMode = "word";
+      rec.continuous = false;
+      const btn = document.getElementById("modalRecordBtn");
+      btn.classList.add("recording");
+      btn.textContent = "⏹️ 発音中...";
+      document.getElementById("modalFeedback").textContent = "単語を発音してください...";
+      document.getElementById("modalFeedback").style.color = "var(--muted)";
+
+      try {
+        rec.start();
+      } catch (e) {
+        rec.stop();
+        setTimeout(() => rec.start(), 200);
+      }
+    });
+
+    // Step 2: Word List
+    function getAllUniqueWords() {
+      const map = new Map();
+      SENTENCES.forEach((s) => {
+        tokenizeSentence(s.text).forEach((raw) => {
+          const clean = raw.replace(/^[^a-zA-Z0-9]+|[^a-zA-Z0-9]+$/g, "");
+          const norm = normalizeWord(clean);
+          if (norm && !map.has(norm)) {
+            map.set(norm, { display: clean, norm });
+          }
+        });
+      });
+      return [...map.values()];
+    }
+
+    function renderWordGrid() {
+      const grid = document.getElementById("wordGrid");
+      grid.innerHTML = "";
+      let words = getAllUniqueWords();
+      if (wordFilter === "weak") {
+        words = words.filter((w) => weakWords.has(w.norm));
+      }
+
+      if (words.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">現在「苦手な単語」に登録されている単語はありません。</p>`;
+        return;
+      }
+
+      words.forEach((w) => {
+        const card = document.createElement("div");
+        card.className = "word-card";
+        if (masteredWords.has(w.norm)) card.classList.add("mastered");
+        else if (weakWords.has(w.norm)) card.classList.add("weak");
+
+        const badge = masteredWords.has(w.norm)
+          ? `<span style="font-size:0.75rem; font-weight:700; color:var(--success);">OK</span>`
+          : weakWords.has(w.norm)
+          ? `<span style="font-size:0.75rem; font-weight:700; color:var(--danger);">要練習</span>`
+          : "";
+
+        card.innerHTML = `
+          <div class="word-card-top">
+            <span class="word-card-title">${w.display}</span>
+            ${badge}
+          </div>
+          <div class="word-card-actions">
+            <button class="btn btn-outline btn-sm" type="button">🔊 標準</button>
+            <button class="btn btn-outline btn-sm" type="button">🐢 遅め</button>
+            <button class="btn btn-primary btn-sm" type="button">🎙️ 練習</button>
+          </div>
+        `;
+        const btns = card.querySelectorAll("button");
+        btns[0].addEventListener("click", () => speakText(w.display, 1.0));
+        btns[1].addEventListener("click", () => speakText(w.display, 0.65));
+        btns[2].addEventListener("click", () => openWordModal(w.display));
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("filterAllBtn").addEventListener("click", () => {
+      wordFilter = "all";
+      document.getElementById("filterAllBtn").className = "btn btn-primary";
+      document.getElementById("filterWeakBtn").className = "btn btn-outline";
+      renderWordGrid();
+    });
+
+    document.getElementById("filterWeakBtn").addEventListener("click", () => {
+      wordFilter = "weak";
+      document.getElementById("filterWeakBtn").className = "btn btn-primary";
+      document.getElementById("filterAllBtn").className = "btn btn-outline";
+      renderWordGrid();
+    });
+
+    // Step 3: Full Passage Challenge
+    function renderFullPassage() {
+      const box = document.getElementById("fullPassageBox");
+      box.innerHTML = "";
+      [1, 2, 3].forEach((pNum) => {
+        const pEl = document.createElement("p");
+        pEl.className = "passage-para";
+        pEl.textContent = SENTENCES.filter((s) => s.para === pNum).map((s) => s.text).join(" ");
+        box.appendChild(pEl);
+      });
+
+      const best = JSON.parse(localStorage.getItem("erp_best_full") || "null");
+      if (best) {
+        document.getElementById("bestRecordBadge").textContent = `自己ベスト: 正確さ ${best.accuracy}% / ${best.seconds}秒 (${best.wpm} WPM)`;
+      }
+    }
+
+    document.getElementById("listenFullBtn").addEventListener("click", () => {
+      const fullText = SENTENCES.map((s) => s.text).join(" ");
+      speakText(fullText, 1.0);
+    });
+
+    document.getElementById("recordFullBtn").addEventListener("click", async () => {
+      const rec = initRecognition();
+      if (!rec) return;
+      const btn = document.getElementById("recordFullBtn");
+
+      if (activeMode === "full") {
+        // Stop and calculate
+        activeMode = null;
+        clearInterval(fullTimerInterval);
+        rec.stop();
+        btn.classList.remove("recording");
+        btn.textContent = "🎙️ 通し読みスタート";
+        evaluateFullReading();
+        return;
+      }
+
+      const ok = await ensureMicPermission();
+      if (!ok) return;
+
+      activeMode = "full";
+      rec.continuous = true;
+      fullFinalTranscript = "";
+      fullInterimTranscript = "";
+      fullStartTime = Date.now();
+      document.getElementById("fullRecognized").textContent = "読み上げを開始してください...";
+      document.getElementById("fullRankBadge").textContent = "計測中...";
+
+      btn.classList.add("recording");
+      btn.textContent = "⏹️ 読み終わり（計測停止）";
+
+      fullTimerInterval = setInterval(() => {
+        const elapsed = ((Date.now() - fullStartTime) / 1000).toFixed(1);
+        document.getElementById("fullTime").textContent = `${elapsed} 秒`;
+      }, 100);
+
+      try {
+        rec.start();
+      } catch (e) {
+        rec.stop();
+        setTimeout(() => rec.start(), 200);
+      }
+    });
+
+    function evaluateFullReading() {
+      const elapsedSec = Math.max(1, (Date.now() - fullStartTime) / 1000);
+      const spokenFull = (fullFinalTranscript + " " + fullInterimTranscript).trim();
+      const spokenWords = spokenFull.split(/\s+/).map(normalizeWord).filter(Boolean);
+
+      const expectedWords = SENTENCES.flatMap((s) => tokenizeSentence(s.text).map(normalizeWord)).filter(Boolean);
+
+      // Multiset word matching
+      const spokenCounts = {};
+      spokenWords.forEach((w) => {
+        spokenCounts[w] = (spokenCounts[w] || 0) + 1;
+      });
+
+      let matched = 0;
+      expectedWords.forEach((ew) => {
+        if (spokenCounts[ew] > 0) {
+          matched++;
+          spokenCounts[ew]--;
+        }
+      });
+
+      const accuracy = Math.round((matched / expectedWords.length) * 100);
+      const wpm = Math.round((spokenWords.length / elapsedSec) * 60);
+
+      let rank = "C";
+      if (accuracy >= 90 && wpm >= 95) rank = "S";
+      else if (accuracy >= 80 && wpm >= 75) rank = "A";
+      else if (accuracy >= 65) rank = "B";
+
+      document.getElementById("fullAccuracy").textContent = `${accuracy} %`;
+      document.getElementById("fullTime").textContent = `${elapsedSec.toFixed(1)} 秒`;
+      document.getElementById("fullWpm").textContent = `${wpm} 語/分`;
+      document.getElementById("fullRankBadge").textContent = `判定: ${rank} ランク`;
+
+      const best = JSON.parse(localStorage.getItem("erp_best_full") || "null");
+      if (!best || accuracy > best.accuracy || (accuracy === best.accuracy && elapsedSec < best.seconds)) {
+        const newBest = { accuracy, seconds: elapsedSec.toFixed(1), wpm };
+        localStorage.setItem("erp_best_full", JSON.stringify(newBest));
+        document.getElementById("bestRecordBadge").textContent = `自己ベスト: 正確さ ${newBest.accuracy}% / ${newBest.seconds}秒 (${newBest.wpm} WPM)`;
+      }
+    }
+
+    // Init
+    initRecognition();
+    renderSentence();
+    renderFullPassage();
+  </script>
+</body>
+</html>
